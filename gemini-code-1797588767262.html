@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU Queue — Hệ thống xếp hàng trực tuyến</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ftu: {
+              red: '#A61D24',
+              dark: '#8B151B',
+              gold: '#D4AF37',
+              light: '#FDF2F2'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; }
+    .ticket-notch {
+      position: relative;
+      border-top: 2px dashed #E5E7EB;
+    }
+    .ticket-notch::before, .ticket-notch::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #F8F9FA;
+    }
+    .ticket-notch::before { left: -12px; }
+    .ticket-notch::after { right: -12px; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-gradient-to-r from-ftu-dark to-ftu-red text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white text-ftu-red flex items-center justify-center font-extrabold text-lg shadow">
+          FTU
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight tracking-tight">FTU Queue</h1>
+          <p class="text-[11px] text-amber-200/90">Hệ thống xếp hàng & tổng hợp trực tuyến</p>
+        </div>
+      </div>
+
+      <nav class="flex bg-black/20 p-1 rounded-xl gap-1">
+        <button onclick="switchTab('student')" id="tab-student" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-ftu-red shadow">
+          <i class="fa-solid fa-ticket mr-1.5"></i>Sinh viên
+        </button>
+        <button onclick="switchTab('staff')" id="tab-staff" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white/90 hover:bg-white/10
